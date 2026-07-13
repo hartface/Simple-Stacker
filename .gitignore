@@ -1,2 +1,6 @@
 output/
+venv/
 tests/.pytest_cache
+export.sh
+setup.sh
+tests/
