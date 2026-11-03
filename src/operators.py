@@ -9,8 +9,12 @@ class OS_OT_stacker(bpy.types.Operator):
     dir_x: bpy.props.FloatProperty(name="X", default=0)
     dir_y: bpy.props.FloatProperty(name="Y", default=0)
     dir_z: bpy.props.FloatProperty(name="Z", default=0)
+
     stack_size: bpy.props.IntProperty(name="Stack Size", default=1, min=1)
 
+    ang_x: bpy.props.FloatProperty(name="X", default=0)
+    ang_y: bpy.props.FloatProperty(name="Y", default=0)
+    ang_z: bpy.props.FloatProperty(name="Z", default=0)
 
     def invoke(self, context, event):
         context.window_manager.modal_handler_add(self)
@@ -31,7 +35,13 @@ class OS_OT_stacker(bpy.types.Operator):
 
     def draw(self, context):
         layout = self.layout
-        layout.panel()
+        scene = context.scene
+        
+        layout.label(text='Offset')
         layout.prop(self, "dir_x", slider=True)
         layout.prop(self, "dir_y", slider=True)
         layout.prop(self, "dir_z", slider=True)
+        layout.separator(type='LINE')
+
+        layout.label(text='Settings')
+        layout.prop(self, "stack_size")
