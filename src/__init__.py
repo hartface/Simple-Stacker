@@ -1,16 +1,25 @@
 import bpy
+from . import operators
 
-classes = []
 
-#for _class in operators.classes:
-# classes.append(_class)
+addon_keymaps = []
 
 
 def register():   
-    for _class in classes:
-        bpy.utils.register_class(_class)
+    bpy.utils.register_class(operators.OS_OT_stacker)
+
+    wm = bpy.context.window_manager
+    kc = wm.keyconfigs.addon
+
+    if kc:
+        km = kc.keymaps.new(name='Object Mode', space_type='EMPTY')
+        kmi = km.keymap_items.new(operators.OS_OT_stacker.bl_idname, type='F', value='PRESS', shift=True, ctrl=True)
+        addon_keymaps.append((km, kmi))
 
 
 def unregister():
-    for _class in reversed(classes):
-        bpy.utils.unregister_class(_class)
+    for km, kmi in addon_keymaps:
+        km.keymap_items.remove(kmi)
+    addon_keymaps.clear()
+
+    bpy.utils.unregister_class(operators.OS_OT_stacker)        

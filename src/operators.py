@@ -1,5 +1,37 @@
 import bpy
 
 
-class CHANGEME_OT_main(bpy.types.Operator):
-    pass
+class OS_OT_stacker(bpy.types.Operator):
+    bl_idname = "os.stacker"
+    bl_label = "Stacker Tool"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    dir_x: bpy.props.FloatProperty(name="X", default=0)
+    dir_y: bpy.props.FloatProperty(name="Y", default=0)
+    dir_z: bpy.props.FloatProperty(name="Z", default=0)
+    stack_size: bpy.props.IntProperty(name="Stack Size", default=1, min=1)
+
+
+    def invoke(self, context, event):
+        context.window_manager.modal_handler_add(self)
+        return {'RUNNING_MODAL'}
+
+
+    def modal(self, context, event):
+        if event.type == 'LEFTMOUSE':
+            print("Scrolled up ")
+            return {'FINISHED'}
+
+        return {'RUNNING_MODAL'}
+
+
+    def execute(self, context):
+        return {'FINISHED'}
+
+
+    def draw(self, context):
+        layout = self.layout
+        layout.panel()
+        layout.prop(self, "dir_x", slider=True)
+        layout.prop(self, "dir_y", slider=True)
+        layout.prop(self, "dir_z", slider=True)
