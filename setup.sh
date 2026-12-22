@@ -1,7 +1,7 @@
 #!/bin/bash
 
 project_name="object_stacker"
-version=5.2
+version=5.3
 pth="$(pwd)/src"
 
 echo "! SETTING UP DEV ENVIRONMENT !"
