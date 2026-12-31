@@ -2,7 +2,6 @@ from gpu_extras.batch import batch_for_shader
 from mathutils import Euler, Matrix, Vector
 
 
-# Identifier: (label, local axis index, sign). Blender's front is -Y.
 DIRECTIONS = {
     'FRONT': ("Front", 1, -1),
     'BACK': ("Back", 1, 1),
@@ -11,6 +10,7 @@ DIRECTIONS = {
     'UP': ("Up", 2, 1),
     'DOWN': ("Down", 2, -1),
 }
+
 DIRECTION_ITEMS = [(key, value[0], "") for key, value in DIRECTIONS.items()]
 
 
@@ -32,7 +32,6 @@ def stack_matrices(obj, size, direction, offset, angle):
     location, rotation, scale = obj.matrix_world.decompose()
     _, axis, sign = DIRECTIONS[direction]
 
-    # Size of the object along the stacking axis, so copies sit flush
     values = [corner[axis] for corner in obj.bound_box]
     length = (max(values) - min(values)) * abs(scale[axis])
 
@@ -40,7 +39,6 @@ def stack_matrices(obj, size, direction, offset, angle):
     step[axis] += sign * length
     turn = Euler(angle).to_matrix().to_4x4()
 
-    # Each copy is relative to the previous one, so angles curve the stack
     frame = Matrix.LocRotScale(location, rotation, None)
     scale_matrix = Matrix.Diagonal(scale).to_4x4()
 
@@ -71,7 +69,6 @@ def mouse_over_viewport(context, event):
 
     for area in context.window.screen.areas:
         if area.type == 'VIEW_3D' and inside(area):
-            # The sidebar and toolbar overlap the viewport, so exclude them
             return not any(
                 region.type != 'WINDOW' and region.width > 1 and inside(region)
                 for region in area.regions)

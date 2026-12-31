@@ -68,10 +68,25 @@ class OS_OT_stacker(bpy.types.Operator):
     def poll(cls, context):
         return not cls.running and bool(utils.stack_targets(context))
 
+    def reset(self, context):
+        settings = bpy.context.window_manager.os_stacker_settings
+
+        settings.stack_size = 1
+        settings.stack_direction = 'FRONT'
+        settings.dir_x = 0
+        settings.dir_y = 0
+        settings.dir_z = 0
+        settings.ang_x = 0
+        settings.ang_y = 0
+        settings.ang_z = 0
+        
+
     def invoke(self, context, event):
         if context.area is None or context.area.type != 'VIEW_3D':
             self.report({'WARNING'}, "Run this from a 3D View")
             return {'CANCELLED'}
+
+        self.reset(context)
 
         self._area = context.area
         self._shader = gpu.shader.from_builtin('UNIFORM_COLOR')
@@ -85,7 +100,6 @@ class OS_OT_stacker(bpy.types.Operator):
         return {'RUNNING_MODAL'}
 
     def modal(self, context, event):
-        # An error must not leave the panel, ghosts and header text behind
         try:
             return self.handle_event(context, event)
         except Exception:
@@ -94,7 +108,6 @@ class OS_OT_stacker(bpy.types.Operator):
 
     def handle_event(self, context, event):
         self.sync_batches(context)
-        # Keeps the header current after edits made in the sidebar
         self.update_preview(context)
 
         if not utils.mouse_over_viewport(context, event):
