@@ -23,11 +23,11 @@ class OS_PG_stacker_settings(bpy.types.PropertyGroup):
 
 
 class OS_PT_stacker(bpy.types.Panel):
-    bl_label = "Object Stacker"
+    bl_label = "Simple Stacker"
     bl_idname = "OS_PT_stacker"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Object Stacker"
+    bl_category = "Simple Stacker"
 
     @classmethod
     def poll(cls, context):
@@ -59,7 +59,7 @@ class OS_PT_stacker(bpy.types.Panel):
 
 class OS_OT_stacker(bpy.types.Operator):
     bl_idname = "os.stacker"
-    bl_label = "Stacker Tool"
+    bl_label = "Simple Stacker"
     bl_options = {'REGISTER', 'UNDO'}
 
     running = False
@@ -165,9 +165,9 @@ class OS_OT_stacker(bpy.types.Operator):
         angles = ", ".join(f"{math.degrees(a):.0f}" for a in (settings.ang_x, settings.ang_y, settings.ang_z))
 
         self._area.header_text_set(
-            f"Size {settings.stack_size} (Ctrl+Wheel) | {settings.stack_direction} (Tab) | "
+            f"Size {settings.stack_size} (CTRL + WHEEL) | {settings.stack_direction} (TAB) | "
             f"Offset {settings.dir_x:.1f}, {settings.dir_y:.1f}, {settings.dir_z:.1f} (X/Y/Z) | "
-            f"Angle {angles} (Alt+X/Y/Z) | Shift reverses | Enter place | Esc cancel")
+            f"Angle {angles} (ALT + X/Y/Z) | SHIFT (reverse) | ENTER (place) | ESC (cancel)")
         utils.redraw_views(context)
 
     def cleanup(self, context):

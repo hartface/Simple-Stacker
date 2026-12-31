@@ -1,2 +1,6 @@
-# Object_Stacker
-A stacker for Blender Objects, inspired by GMOD's famous stacker tools.
+# Simple Stacker
+A stacker for Blender Objects.
+
+`CTRL + SHIFT + F` to trigger.
+
+N panel allows for exta settings when triggered.
