@@ -4,7 +4,7 @@ id = "simple_stacker"
 version = "1.0.0"
 name = "Simple Stacker"
 
-tagline = "A Simple object stacking tool, with live preview."
+tagline = "A Simple object stacking tool, with live preview"
 maintainer = "Hartface <hartfacedev@gmail.com>"
 type = "add-on"
 
