@@ -30,9 +30,9 @@ class OS_OT_stacker(bpy.types.Operator):
 
     running = False
 
-    #@classmethod
-    #def poll(cls, context):
-        #return not cls.running and bool(utils.stack_targets(context))
+    @classmethod
+    def poll(cls, context):
+        return not cls.running and bool(utils.stack_targets(context))
 
     def invoke(self, context, event):
         if context.area is None or context.area.type != 'VIEW_3D':
@@ -147,8 +147,14 @@ class OS_OT_stacker(bpy.types.Operator):
         utils.redraw_views(context)
 
     def cleanup(self, context):
-        bpy.types.SpaceView3D.draw_handler_remove(self._handle, 'WINDOW')
-        self._area.header_text_set(None)
+        if getattr(self, "_handle", None) is not None:
+            bpy.types.SpaceView3D.draw_handler_remove(self._handle, 'WINDOW')
+            self._handle = None
+
+        if getattr(self, "_area", None) is not None:
+            self._area.header_text_set(None)
+            self._area = None
+
         OS_OT_stacker.running = False
         utils.redraw_views(context)
 
