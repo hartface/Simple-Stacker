@@ -106,9 +106,7 @@ class OS_OT_stacker(bpy.types.Operator):
         self.cleanup(context)
 
     def draw(self, context):
-        base = self.layout
-        layout = base.panel()
-
+        layout = self.layout
 
         layout.label(text='Offset')
         layout.prop(self, "dir_x", slider=True)
@@ -176,10 +174,12 @@ class OS_OT_stacker(bpy.types.Operator):
         self._shader.bind()
         self._shader.uniform_float("color", (0.2, 0.7, 1.0, self.opacity))
 
-        for obj in utils.stack_targets(bpy.context):
-            batch = self._batches.get(obj.name)
-            if batch is None:
+        for name, batch in self._batches.items():
+            obj = bpy.data.objects.get(name)
+
+            if obj is None or batch is None:
                 continue
+
             for matrix in self.matrices(obj):
                 with gpu.matrix.push_pop():
                     gpu.matrix.multiply_matrix(matrix)
